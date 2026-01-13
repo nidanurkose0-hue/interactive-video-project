@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Proje Yağmur-Nida</title>
+<style>
+  body {
+    margin: 0;
+    background-color: #1a1a1a;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+
+  #cerceve {
+    position: relative;
+    width: 800px;  
+    height: 450px; 
+    border: 4px solid #fff; 
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    cursor: pointer; 
+  }
+
+ 
+  video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s; 
+  }
+
+  #videoB { opacity: 0; } 
+  
+  #etiket {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: rgba(220, 20, 60, 0.9);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    z-index: 10;
+    pointer-events: none; 
+  }
+
+ 
+  #baslatButonu {
+    padding: 15px 40px;
+    font-size: 18px;
+    background-color: white;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    font-weight: bold;
+    transition: transform 0.2s;
+  }
+
+  #baslatButonu:hover {
+    transform: scale(1.05); 
+  }
+
+ 
+  .bilgi-kutusu {
+    margin-top: 20px;
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  
+ #duraklatIkonu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    opacity: 0; /* Başta gizli */
+    transition: opacity 0.3s;
+    z-index: 20;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+</style>
+</head>
+<body>
+
+  <button id="baslatButonu">▶  Başlat</button>
+
+  <div id="cerceve">
+    <div id="etiket">SOKAK (A)</div>
+    <div id="duraklatIkonu">⏸</div> <video id="videoA" src="sokak.mp4" loop playsinline></video>
+    <video id="videoB" src="ev.mp4" loop playsinline></video>
+  </div>
+
+  <div class="bilgi-kutusu">
+    [A] ve [B] tuşlarıyla geçiş yap.<br>
+    Durdurmak / Oynatmak için space tuşuna bas. 
+  </div>
+
+<script>
+  const videoA = document.getElementById("videoA");
+  const videoB = document.getElementById("videoB");
+  const cerceve = document.getElementById("cerceve");
+  const etiket = document.getElementById("etiket");
+  const buton = document.getElementById("baslatButonu");
+  const ikon = document.getElementById("duraklatIkonu");
+
+  let sistemAcik = false;
+
+  buton.addEventListener("click", function() {
+    oynat(); 
+    
+    videoA.muted = false;
+    videoB.muted = true;
+    
+    sistemAcik = true;
+    buton.style.display = "none";
+  });
+
+ 
+  cerceve.addEventListener("click", function() {
+    if (!sistemAcik) return; 
+
+    if (videoA.paused) {
+      oynat();
+      ikon.style.opacity = "0"; 
+    } else {
+      durdur(); 
+      ikon.style.opacity = "1"; 
+    }
+  });
+
+ 
+  function oynat() {
+    videoA.play();
+    videoB.play();
+  }
+  
+  function durdur() {
+    videoA.pause();
+    videoB.pause();
+  }
+
+
+  function kameraDegistir(hangisi) {
+    if (!sistemAcik) return;
+
+
+    videoB.currentTime = videoA.currentTime;
+
+    if (hangisi === "A") {
+      videoA.style.opacity = 1;
+      videoB.style.opacity = 0;
+      
+
+      videoA.muted = false;
+      videoB.muted = true;
+      
+      etiket.innerText = "SOKAK (A)";
+      etiket.style.backgroundColor = "rgba(220, 20, 60, 0.9)";
+    } 
+    else {
+      videoA.style.opacity = 0;
+      videoB.style.opacity = 1;
+      
+      videoA.muted = true;
+      videoB.muted = false;
+      
+      etiket.innerText = "EV (B)";
+      etiket.style.backgroundColor = "rgba(0, 100, 200, 0.9)";
+    }
+  }
+
+  document.addEventListener("keydown", function(tus) {
+    if (tus.key === "a" || tus.key === "A") kameraDegistir("A");
+    if (tus.key === "b" || tus.key === "B") kameraDegistir("B");
+    
+    
+    if (tus.code === "Space") {
+      if(videoA.paused) { oynat(); ikon.style.opacity="0"; } 
+      else { durdur(); ikon.style.opacity="1"; }
+    }
+  });
+
+</script>
+
+</body>
+</html>
