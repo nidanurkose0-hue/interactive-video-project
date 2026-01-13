@@ -5,7 +5,7 @@ Bu proje, kullanıcıların A ve B tuşlarıyla iki senkron video arasında
 geçiş yapabildiği interaktif bir video uygulamasıdır.
 
 ## Demo Videosu
-https://YOUTUBE_VEYA_DRIVE_LINKI
+[https://YOUTUBE_VEYA_DRIVE_LINKI](https://youtu.be/qp3xj1M8Qlw)
 
 ## Nasıl Çalıştırılır?
 1. index.html dosyasını indirin
